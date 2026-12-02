@@ -59,17 +59,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
         auth_mode = "required"
       '';
     };
-
-    updateScript =
-      let
-        baseUpdater = updateUtils.updateAuto {
-          attrPath = [ "ostool" ];
-        };
-      in
-      lib.pipe baseUpdater [
-        updateUtils.withFormatter
-        updateUtils.withGitCommit
-      ];
   };
 
   meta = {
