@@ -142,6 +142,7 @@ jobs:
 
   check-build:
     needs: build
+    if: always()
     runs-on: ubuntu-latest
 
     steps:
