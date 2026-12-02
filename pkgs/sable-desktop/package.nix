@@ -6,11 +6,13 @@
   libpulseaudio,
   lld,
   makeWrapper,
+  openssl,
   pipewire,
   pkg-config,
   pnpmConfigHook,
   rustPlatform,
   sable-frontend,
+  sqlcipher,
   sqlite,
   stdenv,
 
@@ -47,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     aws-lc
     libpulseaudio
+    openssl
     pipewire
+    sqlcipher
     sqlite
     stdenv.cc.cc.lib
   ];
