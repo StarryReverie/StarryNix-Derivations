@@ -34,7 +34,7 @@
 }:
 mkDerivation {
   pname = "drvgraph";
-  version = "0.1.0.0-unstable-2026-11-02";
+  version = "0.1.0.0-unstable-2026-12-04";
   src = src;
   postUnpack = "sourceRoot+=/hs-packages/drvgraph/; echo source root reset to $sourceRoot";
   isLibrary = true;
