@@ -15,7 +15,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "sable-frontend";
-  version = "26.12.1";
+  version = "26.12.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -25,19 +25,19 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "SableClient";
     repo = "sable-next";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-NatniSE8ezE7+3J2jzqLysh3OxhcnLYhsQAq/Z7xSDQ=";
+    hash = "sha256-J88f+frvZQB99vqD3DnMjZ+6In4iaTA2F1mB2VFLhSA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-oLlSndLdR6sDpVo9QNy31B/2sufdCXja7ilTaDPwZFU=";
+    hash = "sha256-R78oHJoICUvvS6F3qkMRV+U5sqdqO4Q1hJbSI6i6q7E=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit (finalAttrs.passthru) pnpm;
     fetcherVersion = 4;
-    hash = "sha256-2i2EkUCzqo7mYw5+Elazjd9gV9C3+W1yDUY17WP/N9g=";
+    hash = "sha256-mV3YgEw6ZD417a/a97Q7GF42gMkSCnRPAt46m9FWjyQ=";
   };
 
   nativeBuildInputs = [
