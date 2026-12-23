@@ -2,13 +2,12 @@
   callPackage,
   fetchFromGitHub,
   lib,
-  runCommand,
   stdenvNoCC,
   updateUtils,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "crychic";
-  version = "0.1.0-beta.3";
+  version = "0.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -17,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "crychic-dev";
     repo = "crychic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1jmLEAGHXutTJkw74HwbQw3D1YvPPkbsdlaBzp2/kxw=";
+    hash = "sha256-dNxCvSAljFSh3vKLzcgbnboSVTcgOol90HtzNwGDmaA=";
   };
 
   dontUnpack = true;
