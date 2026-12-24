@@ -1,13 +1,13 @@
 {
-  callPackage,
   fetchFromGitHub,
   lib,
+  pkgs,
   stdenvNoCC,
   updateUtils,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "crychic";
-  version = "0.1.0-beta.3";
+  version = "0.1.0-unstable-2026-12-23";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "crychic-dev";
     repo = "crychic";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-1jmLEAGHXutTJkw74HwbQw3D1YvPPkbsdlaBzp2/kxw=";
+    rev = "e9fcf9a67aebb59acd133d60ef8a350336933d7b";
+    hash = "sha256-QDf7AXckfEvYZfmJX5hyKYuXmJsElnGVttg1/n23qj4=";
   };
 
   dontUnpack = true;
@@ -32,9 +32,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    innerDrvScope = callPackage "${finalAttrs.src}/nix/pkgs/default.nix" {
-      sourceInfo = { };
-    };
+    innerDrvScope = pkgs.extend (
+      import "${finalAttrs.src}/nix/pkgs/default.nix" {
+        sourceInfo = {
+          shortRev = lib.strings.substring 0 8 finalAttrs.src.rev;
+        };
+      }
+    );
 
     innerDrv = finalAttrs.passthru.innerDrvScope.crychic;
 
@@ -42,7 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       let
         baseUpdater = updateUtils.updateAuto {
           attrPath = [ "crychic" ];
-          extraArgs = [ "--version=unstable" ];
+          extraArgs = [ "--version=branch=main" ];
         };
       in
       lib.pipe baseUpdater [
@@ -54,7 +58,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Gu Gu Ga Ga matrix client";
     homepage = "https://crychic.moe";
-    changelog = "https://github.com/crychic-dev/crychic/releases/tag/v${finalAttrs.version}";
     mainProgram = "crychic";
     license = lib.licenses.agpl3Plus;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
