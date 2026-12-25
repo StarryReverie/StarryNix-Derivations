@@ -7,7 +7,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "crychic";
-  version = "0.1.0-unstable-2026-12-24";
+  version = "0.1.0-unstable-2026-12-25";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "crychic-dev";
     repo = "crychic";
-    rev = "04f371a7ae5329168a3d025b2e8d6230af2c690e";
-    hash = "sha256-BS3BVm7gKPQbFHgpbHKGpBcVjP07C+Uod1ZwDs03dng=";
+    rev = "c32c758616b25d825a195af9296f735d1ce185d9";
+    hash = "sha256-Hlo8Z7snQlPe8X/46UtDm3NxtL1ks50rJY1y/PXJSx0=";
   };
 
   dontUnpack = true;
